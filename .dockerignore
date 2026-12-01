@@ -1,0 +1,12 @@
+# Only package.json files, the lockfile and packages/ are needed to build the consumer image.
+node_modules
+**/node_modules
+**/dist
+**/lib
+coverage
+docs
+.git
+.github
+.env
+.env.*
+*.log

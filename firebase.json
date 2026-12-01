@@ -1,0 +1,11 @@
+{
+  "functions": [
+    {
+      "source": "packages/functions",
+      "codebase": "replication",
+      "runtime": "nodejs22",
+      "predeploy": ["npm --prefix \"$RESOURCE_DIR/../..\" run build:functions"],
+      "ignore": ["src", "test", "node_modules", "*.log"]
+    }
+  ]
+}

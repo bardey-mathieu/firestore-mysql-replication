@@ -1,0 +1,5 @@
+# Generated or not ours to format (Prettier already skips what .gitignore lists).
+package-lock.json
+**/dist
+**/lib
+coverage

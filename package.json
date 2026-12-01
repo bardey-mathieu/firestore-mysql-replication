@@ -1,0 +1,50 @@
+{
+  "name": "firestore-mysql-replication",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Near real-time replication of Firestore documents into MySQL: Firebase Functions → Pub/Sub → Cloud Run, idempotent and order-independent.",
+  "license": "MIT",
+  "author": "Mathieu Bardey",
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/functions",
+    "packages/consumer"
+  ],
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "build": "npm run build:functions && npm run build:consumer",
+    "build:functions": "esbuild packages/functions/src/index.ts --bundle --platform=node --target=node22 --format=esm --outfile=packages/functions/lib/index.js --external:firebase-functions --external:firebase-admin --external:@google-cloud/pubsub",
+    "build:consumer": "esbuild packages/consumer/src/server.ts --bundle --platform=node --target=node22 --format=esm --outfile=packages/consumer/dist/server.mjs --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
+    "start": "node --env-file-if-exists=.env packages/consumer/dist/server.mjs",
+    "backfill": "node --env-file-if-exists=.env --import tsx packages/consumer/src/backfill.ts",
+    "replay-errors": "node --env-file-if-exists=.env --import tsx packages/consumer/src/replay-cli.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/supertest": "^7.2.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "prettier": "3.10.1",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "@firebase/util": false,
+    "esbuild": false,
+    "protobufjs": false
+  }
+}

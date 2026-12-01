@@ -1,0 +1,16 @@
+{
+  "name": "@fmr/functions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firestore triggers that publish every document change to Pub/Sub.",
+  "type": "module",
+  "main": "lib/index.js",
+  "engines": {
+    "node": "22"
+  },
+  "dependencies": {
+    "@google-cloud/pubsub": "^6.4.1",
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0"
+  }
+}

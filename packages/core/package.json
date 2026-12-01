@@ -1,0 +1,16 @@
+{
+  "name": "@fmr/core",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Change event contract, path-to-table mappings and versioned MySQL writes.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./example": "./src/example/mappings.ts"
+  },
+  "dependencies": {
+    "mysql2": "^3.26.0",
+    "zod": "^4.6.7"
+  }
+}

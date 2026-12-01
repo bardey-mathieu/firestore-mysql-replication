@@ -1,0 +1,10 @@
+export { changeEventSchema, type ChangeEvent } from './event.js';
+export { isoToMicros, timestampToMicros } from './time.js';
+export { encodeDocument, encodeValue, type Encoded } from './encode.js';
+export { bool, date, int, json, oneOf, str, type SqlValue } from './convert.js';
+export { MappingError, PermanentError, errorMessage, isPermanent } from './errors.js';
+export { matchPath, resolveMapping, validateMappings, type Params, type Row, type TableMapping } from './mapping.js';
+export { buildTombstone, buildUpsert, type Statement } from './sql.js';
+export { STRICT_SQL_MODE, enforceStrictMode, type Executor } from './db.js';
+export { applyEvent, type ApplyResult, type Outcome } from './apply.js';
+export { recordError, replayErrors, type ReplaySummary } from './error-store.js';
